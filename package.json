@@ -1,0 +1,12 @@
+{
+  "name": "node-version-sync",
+  "version": "0.1.0",
+  "description": "Zero-dependency CLI that checks .nvmrc, .node-version, package.json engines and GitHub workflow node-version agree on the Node major version",
+  "bin": { "node-version-sync": "cli.js" },
+  "main": "cli.js",
+  "files": ["cli.js"],
+  "scripts": { "test": "node test/test.js" },
+  "keywords": ["node", "nvmrc", "engines", "version", "check", "cli"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/ShipDesN/node-version-sync.git" }
+}

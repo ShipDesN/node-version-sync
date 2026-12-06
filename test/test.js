@@ -1,0 +1,12 @@
+const assert = require('assert');
+const fs = require('fs'), os = require('os'), path = require('path');
+const { check, major } = require('../cli.js');
+assert.strictEqual(major('>=20.1'), '20');
+assert.strictEqual(major('lts/*'), null);
+const d = fs.mkdtempSync(path.join(os.tmpdir(), 'nvs-'));
+fs.writeFileSync(path.join(d, '.nvmrc'), 'v20.11.0\n');
+fs.writeFileSync(path.join(d, 'package.json'), '{"engines":{"node":">=20"}}');
+assert.ok(check(d).ok);
+fs.writeFileSync(path.join(d, '.node-version'), '18\n');
+assert.ok(!check(d).ok);
+console.log('ok');
